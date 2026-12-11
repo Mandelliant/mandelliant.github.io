@@ -1,0 +1,67 @@
+{{ define "main" }}
+<div class="container">
+    <div class="row">
+        <div class="col-lg-8 col-md-10 mx-auto">
+            {{ if eq .Kind "term" }}
+                <h1 class="section-title">{{ .Title }}</h1>
+            {{ end }}
+
+            {{ if .Content }}
+                <div class="section-content">
+                    {{ .Content }}
+                </div>
+            {{ end }}
+
+            <div class="posts-list">
+                {{ range .Pages.ByDate.Reverse }}
+                    <article class="post-preview">
+                        <header class="post-header">
+                            <h2 class="post-title">
+                                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+                            </h2>
+                            {{ if .Params.subtitle }}
+                                <h3 class="post-subtitle">{{ .Params.subtitle }}</h3>
+                            {{ end }}
+                            <div class="post-meta">
+                                <time datetime="{{ .Date.Format "2006-01-02" }}">
+                                    {{ .Date.Format "January 2, 2006" }}
+                                </time>
+                                {{ if .Params.categories }}
+                                    <span class="post-categories">
+                                        in {{ range .Params.categories }}
+                                            <a href="{{ "categories/" | relLangURL }}{{ . | urlize }}">{{ . }}</a>
+                                        {{ end }}
+                                    </span>
+                                {{ end }}
+                                {{ if .Params.tags }}
+                                    <span class="post-tags">
+                                        {{ range .Params.tags }}
+                                            <a href="{{ "tags/" | relLangURL }}{{ . | urlize }}">#{{ . }}</a>
+                                        {{ end }}
+                                    </span>
+                                {{ end }}
+                            </div>
+                        </header>
+                        <div class="post-summary">
+                            {{ if .Params.summary }}
+                                {{ .Params.summary }}
+                            {{ else }}
+                                {{ .Summary }}
+                            {{ end }}
+                        </div>
+                        <footer class="post-footer">
+                            <a href="{{ .RelPermalink }}" class="read-more">Read More →</a>
+                        </footer>
+                    </article>
+                {{ end }}
+            </div>
+
+            {{ if gt .Pages 0 }}
+                <div class="pagination">
+                    {{ template "_internal/pagination.html" . }}
+                </div>
+            {{ end }}
+        </div>
+    </div>
+</div>
+{{ end }} 

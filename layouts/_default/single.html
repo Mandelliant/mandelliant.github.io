@@ -1,0 +1,61 @@
+{{ define "main" }}
+<div class="container">
+    <div class="row">
+        <div class="col-lg-8 col-md-10 mx-auto">
+            <article class="post">
+                <header class="post-header">
+                    <h1 class="post-title">{{ .Title }}</h1>
+                    {{ if .Params.subtitle }}
+                        <h2 class="post-subtitle">{{ .Params.subtitle }}</h2>
+                    {{ end }}
+                    <div class="post-meta">
+                        <time datetime="{{ .Date.Format "2006-01-02" }}">
+                            {{ .Date.Format "January 2, 2006" }}
+                        </time>
+                        {{ if .Params.categories }}
+                            <span class="post-categories">
+                                in {{ range .Params.categories }}
+                                    <a href="{{ "categories/" | relLangURL }}{{ . | urlize }}">{{ . }}</a>
+                                {{ end }}
+                            </span>
+                        {{ end }}
+                        {{ if .Params.tags }}
+                            <span class="post-tags">
+                                {{ range .Params.tags }}
+                                    <a href="{{ "tags/" | relLangURL }}{{ . | urlize }}">#{{ . }}</a>
+                                {{ end }}
+                            </span>
+                        {{ end }}
+                    </div>
+                </header>
+
+                {{ if .Params.toc }}
+                    <div class="post-toc">
+                        <h2>Table of Contents</h2>
+                        {{ .TableOfContents }}
+                    </div>
+                {{ end }}
+
+                <div class="post-content">
+                    {{ .Content }}
+                </div>
+
+                <footer class="post-footer">
+                    <div class="post-navigation">
+                        {{ if .PrevInSection }}
+                            <a href="{{ .PrevInSection.RelPermalink }}" class="post-nav prev">
+                                ← {{ .PrevInSection.Title }}
+                            </a>
+                        {{ end }}
+                        {{ if .NextInSection }}
+                            <a href="{{ .NextInSection.RelPermalink }}" class="post-nav next">
+                                {{ .NextInSection.Title }} →
+                            </a>
+                        {{ end }}
+                    </div>
+                </footer>
+            </article>
+        </div>
+    </div>
+</div>
+{{ end }} 

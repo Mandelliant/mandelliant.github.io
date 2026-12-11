@@ -17,19 +17,6 @@ theme = 'PaperMod'
   TocOpen = false
   ShowPageNums = true
 
-  [params.homeInfoParams]
-    Title = "Welcome"
-    Content = "Professional writer and technologist passionate about blockchain and digital innovation"
-
-  [params.fuseOpts]
-    isCaseSensitive = false
-    shouldSort = true
-    location = 0
-    distance = 1000
-    threshold = 0.4
-    minMatchCharLength = 0
-    keys = ["title", "permalink", "summary", "content"]
-
 [menu]
   [[menu.main]]
     identifier = "home"
@@ -42,19 +29,15 @@ theme = 'PaperMod'
     url = "/about/"
     weight = 20
   [[menu.main]]
-    identifier = "posts"
+    identifier = "writing"
     name = "Writing"
-    url = "/posts/"
+    url = "/writing/"
     weight = 30
   [[menu.main]]
     identifier = "technology"
     name = "Technology"
     url = "/technology/"
     weight = 40
-
-[taxonomies]
-  tag = "tags"
-  category = "categories"
 
 [outputs]
   home = ["HTML", "RSS", "JSON"] 

@@ -1,80 +1,204 @@
----
-layout: default
-title: Home
----
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anthony Mandelli | Product marketing, writing and design</title>
+  <meta name="description" content="Portfolio of Anthony Mandelli, a product marketer and writer. Blog posts and visual work for Agoric and Ymax, plus Noise Protocol, his newsletter on punk, hardcore and privacy.">
+  <meta property="og:title" content="Anthony Mandelli">
+  <meta property="og:description" content="Product marketer and writer. Writing and visual work for Agoric and Ymax, and Noise Protocol.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mandelliant.github.io/">
+  <meta property="og:image" content="https://mandelliant.github.io/assets/img/work/axelar-real-transaction.jpg">
+  <link rel="canonical" href="https://mandelliant.github.io/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232438D6'/%3E%3Cpath d='M6 25 12 7h3l6 18h-3.4l-1.2-4H10.6l-1.2 4zm5.5-7h4L13.5 11z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip" href="#writing">Skip to content</a>
 
-<section class="hero">
-    <div class="container">
-        <h1>Anthony Mandelli</h1>
-        <p class="subtitle">Writer & Technologist</p>
-        <p class="description">{{ site.description }}</p>
-    </div>
-</section>
+  <header class="top">
+    <nav aria-label="Sections">
+      <a href="#writing">Writing</a>
+      <a href="#visuals">Visuals</a>
+      <a href="#noise-protocol">Noise Protocol</a>
+      <a href="#background">Background</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
 
-<section class="featured-posts">
-    <div class="container">
-        <h2>Latest Writing</h2>
-        <div class="post-grid">
-            {% for post in site.posts limit:3 %}
-            <article class="post-card">
-                <div class="post-card-content">
-                    <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-                    <p class="post-excerpt">{{ post.excerpt | strip_html | truncatewords: 30 }}</p>
-                    <div class="post-meta">
-                        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%B %-d, %Y" }}</time>
-                        {% if post.categories.size > 0 %}
-                        <span class="post-categories">
-                            {% for category in post.categories %}
-                            <a href="{{ '/categories/' | relative_url }}{{ category | slugify }}">{{ category }}</a>
-                            {% unless forloop.last %}, {% endunless %}
-                            {% endfor %}
-                        </span>
-                        {% endif %}
-                    </div>
-                </div>
-            </article>
-            {% endfor %}
-        </div>
-        <div class="view-all">
-            <a href="{{ '/writing' | relative_url }}" class="button">View All Posts</a>
-        </div>
-    </div>
-</section>
+  <main>
+    <section class="hero">
+      <h1><span>Anthony</span> <span>Mandelli</span></h1>
+      <div class="hero-body">
+        <p class="lede">Product marketer and writer. I take dense technical products and make them clear enough to read, and credible enough to buy.</p>
+        <p class="hero-note">Ten years across data, analytics and crypto infrastructure. Most recently product marketing at Agoric, where I led positioning, content and go-to-market for Ymax. Based in New Jersey.</p>
+      </div>
+    </section>
 
-<section class="topics">
-    <div class="container">
-        <h2>Topics I Write About</h2>
-        <div class="topic-grid">
-            <div class="topic-card">
-                <h3>Blockchain & Crypto</h3>
-                <p>Exploring the future of decentralized technology and digital currencies.</p>
-            </div>
-            <div class="topic-card">
-                <h3>Product Development</h3>
-                <p>Insights into building and scaling successful products.</p>
-            </div>
-            <div class="topic-card">
-                <h3>Data Analytics</h3>
-                <p>Making sense of data to drive better decisions.</p>
-            </div>
-            <div class="topic-card">
-                <h3>Digital Marketing</h3>
-                <p>Strategies for growth in the digital age.</p>
-            </div>
-        </div>
-    </div>
-</section>
+    <!-- WRITING: to add a post, copy one <li> in the list below and change the link, title and date. -->
+    <section id="writing" class="block">
+      <h2>Writing</h2>
+      <div class="block-body">
+        <p class="intro">I introduced orchestration to web3 at Agoric and wrote the posts that explained it. These ran on the Agoric blog under my byline.</p>
 
-<section class="connect">
-    <div class="container">
-        <h2>Let's Connect</h2>
-        <div class="social-grid">
-            {% for social in site.social %}
-            <a href="https://{{ social.platform }}.com/{{ social.username }}" class="social-card" target="_blank" rel="noopener noreferrer">
-                <h3>{{ social.platform | capitalize }}</h3>
-                <p>Follow me on {{ social.platform | capitalize }}</p>
-            </a>
-            {% endfor %}
+        <a class="feature" href="https://agoric.com/blog/chain-abstraction/orchestration-101">
+          <span class="feature-kicker">Start here</span>
+          <span class="feature-title">Orchestration 101: Meet the API</span>
+          <span class="feature-desc">The plain-language introduction to Agoric's Orchestration API: what it does, why multi-chain apps need it, and how it works under the hood.</span>
+          <span class="feature-meta">Agoric blog, July 2024</span>
+        </a>
+
+        <ul class="posts">
+          <li><a href="https://agoric.com/blog/product/codename-ymax-the-intelligent-defi-command-center">Codename YMAX: the Intelligent DeFi Command Center</a><time datetime="2025-07">Jul 2025</time></li>
+          <li><a href="https://agoric.com/blog/product/defi-power-users-deserve-better-building-for-seamless-control">DeFi Power Users Deserve Better: Building for Seamless Control</a><time datetime="2025-06">Jun 2025</time></li>
+          <li><a href="https://agoric.com/blog/product/seamless-multi-chain-experiences-with-multi-block-execution">Seamless Multi-Chain Experiences with Multi-Block Execution</a><time datetime="2024-12">Dec 2024</time></li>
+          <li><a href="https://agoric.com/blog/chain-abstraction/solving-chain-abstraction-with-orchestration/">Solving Chain Abstraction with Orchestration</a><time datetime="2024-08">Aug 2024</time></li>
+          <li><a href="https://agoric.com/blog/chain-abstraction/orchestrating-the-future-economy">Orchestrating the Future Economy</a><time datetime="2024-07">Jul 2024</time></li>
+          <li><a href="https://agoric.com/blog/chain-abstraction/mapping-chain-abstraction-onto-a-user-flow">Mapping Chain Abstraction Onto a User Flow</a><time datetime="2024-06">Jun 2024</time></li>
+          <li><a href="https://agoric.com/blog/chain-abstraction/using-orchestration-orchestration-in-web2-applications">Using Orchestration: Orchestration in Web2 Applications</a><time datetime="2024-05">May 2024</time></li>
+          <li><a href="https://agoric.com/blog/chain-abstraction/chain-abstraction-five-common-misconceptions">Chain Abstraction: Five Common Misconceptions</a><time datetime="2024-04">Apr 2024</time></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- VISUALS: each <figure> is one piece. Swap the image in assets/img/work and edit the caption. -->
+    <section id="visuals" class="block block-wide">
+      <h2>Visuals</h2>
+      <div class="block-body">
+        <p class="intro">Graphics I designed for Agoric and Ymax: explainer diagrams, social graphics, and print for events. Select any image to see it larger.</p>
+
+        <div class="gallery">
+          <figure class="g-half">
+            <button type="button"><img src="assets/img/work/axelar-real-transaction.jpg" width="1600" height="900" alt="Diagram of a real Ymax message moving from Agoric through Axelar to Ethereum in three steps: sent, approved, executed." loading="lazy"></button>
+            <figcaption><b>A real transaction, step by step.</b> Explainer diagram of a cross-chain message, for Ymax and Axelar.</figcaption>
+          </figure>
+
+          <figure class="g-half">
+            <button type="button"><img src="assets/img/work/remote-accounts.jpg" width="1600" height="900" alt="Graphic reading One intent. Many stable Remote Accounts, with one intent branching to Ethereum, Base, Arbitrum and Optimism." loading="lazy"></button>
+            <figcaption><b>One intent, many accounts.</b> Feature graphic for Ymax remote accounts.</figcaption>
+          </figure>
+
+          <figure class="g-full">
+            <button type="button"><img src="assets/img/work/agoric-linkedin-header.jpg" width="2000" height="339" alt="Agoric LinkedIn header reading Bounded authority, enforced on-chain, with the red Agoric mark." loading="lazy"></button>
+            <figcaption><b>Agoric LinkedIn header.</b> One line of positioning and the mark.</figcaption>
+          </figure>
+
+          <figure class="g-two-thirds">
+            <button type="button"><img src="assets/img/work/booth-ethconf.jpg" width="1565" height="998" alt="Trade show booth panels with the Ymax logo on a teal to orange gradient and the line Your Yield, Orchestrated." loading="lazy"></button>
+            <figcaption><b>Conference booth, ETHConf NYC.</b> Backwall and cabinet artwork.</figcaption>
+          </figure>
+
+          <figure class="g-third g-crop">
+            <button type="button"><img src="assets/img/work/early-access-table-sign.jpg" width="1600" height="2240" alt="Ymax early access table sign with a QR code and the words Try for yourself." loading="lazy"></button>
+            <figcaption><b>Table sign.</b> Early access QR for events.</figcaption>
+          </figure>
+
+          <figure class="g-full">
+            <button type="button"><img src="assets/img/work/postcard.jpg" width="1540" height="640" alt="Postcard styled like a banknote with a grass background, reading Touch Grass. Claim Cash." loading="lazy"></button>
+            <figcaption><b>Touch Grass. Claim Cash.</b> Booth giveaway postcard.</figcaption>
+          </figure>
+
+          <figure class="g-half">
+            <button type="button"><img src="assets/img/work/scoreboard.jpg" width="1600" height="900" alt="Scoreboard comparing the same strategy done manually, 9 transactions and over 2 hours, against Ymax, 1 signature and under 5 minutes." loading="lazy"></button>
+            <figcaption><b>Same strategy, two ways.</b> A recurring scoreboard for social.</figcaption>
+          </figure>
+
+          <figure class="g-half">
+            <button type="button"><img src="assets/img/work/usdc-inj-agoric.jpg" width="1600" height="900" alt="Announcement graphic reading USDC.inj registered on Agoric." loading="lazy"></button>
+            <figcaption><b>USDC.inj registered on Agoric.</b> Governance announcement graphic.</figcaption>
+          </figure>
+
+          <figure class="g-half">
+            <button type="button"><img src="assets/img/work/multichain-usdc.jpg" width="1600" height="900" alt="Isometric illustration of USDC flowing between stacks on several chains." loading="lazy"></button>
+            <figcaption><b>Multichain USDC.</b> Illustration for social.</figcaption>
+          </figure>
+
+          <figure class="g-half">
+            <button type="button"><img src="assets/img/work/relax-frog.jpg" width="1600" height="900" alt="Illustration of a translucent green frog holding a drink, surrounded by connected nodes." loading="lazy"></button>
+            <figcaption><b>The relaxed frog.</b> Illustration for social.</figcaption>
+          </figure>
+
+          <figure class="g-half">
+            <button type="button"><img src="assets/img/work/compounding.jpg" width="1600" height="900" alt="Illustration of glass bars growing in height along a rising line." loading="lazy"></button>
+            <figcaption><b>Compounding.</b> Illustration for social.</figcaption>
+          </figure>
+
+          <figure class="g-half">
+            <button type="button"><img src="assets/img/work/yield-spread.jpg" width="1600" height="900" alt="Illustration of paths spreading from one point to stacks of different heights." loading="lazy"></button>
+            <figcaption><b>Yield spread.</b> Illustration for social.</figcaption>
+          </figure>
         </div>
-    </div>
-</section>
+      </div>
+    </section>
+
+    <section id="noise-protocol" class="noise">
+      <div class="noise-inner">
+        <h2>Noise Protocol</h2>
+        <div class="noise-body">
+          <p class="noise-lede">My own publication. Punk, hardcore, DIY and privacy: news, reviews and interviews.</p>
+          <p>I have been part of New Jersey DIY hardcore since I was putting on shows in middle school. Noise Protocol is where that goes now. I write it, edit it, design it and run its social.</p>
+          <a class="button" href="https://noiseprotocol.substack.com/">Read Noise Protocol on Substack</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="background" class="block">
+      <h2>Background</h2>
+      <div class="block-body">
+        <ol class="roles">
+          <li>
+            <span class="when">2023 to now</span>
+            <div><h3>Product Marketing Manager, Agoric and Ymax</h3>
+            <p>Owned positioning, messaging, content and go-to-market for Ymax. Introduced orchestration to web3 and defined it as an app category.</p></div>
+          </li>
+          <li>
+            <span class="when">2021 to 2023</span>
+            <div><h3>Community Manager, Coin Metrics</h3>
+            <p>Ran the marketing calendar and social. Produced the Ethereum Merge livestream and collateral that supported institutional sales.</p></div>
+          </li>
+          <li>
+            <span class="when">2020 to now</span>
+            <div><h3>Technical content, contract</h3>
+            <p>Writing, attribution dashboards and social for Numerai, BlockChannel, Snowplow and Census.</p></div>
+          </li>
+          <li>
+            <span class="when">2019 to 2020</span>
+            <div><h3>Social Media Manager, TQ Tezos</h3>
+            <p>Managed the Tezos audiences and helped run a program that brought more than 1,000 new developers into the ecosystem.</p></div>
+          </li>
+          <li>
+            <span class="when">2017 to 2019</span>
+            <div><h3>Digital Marketing Manager, Snowplow Analytics</h3>
+            <p>Wrote several of the blog's top traffic posts, plus an ebook campaign that generated hundreds of leads.</p></div>
+          </li>
+          <li>
+            <span class="when">2016 to 2017</span>
+            <div><h3>Researcher and Journalist, CryptoCoinsNews</h3>
+            <p>Reported on blockchain and cryptocurrency news.</p></div>
+          </li>
+        </ol>
+        <p class="edu">B.A. in English Language and Literature, University of Delaware.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="contact">
+    <h2>Get in touch</h2>
+    <ul>
+      <li><a href="mailto:Mandelli.Ant@gmail.com">Mandelli.Ant@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/amandelli">LinkedIn</a></li>
+      <li><a href="https://x.com/mandelliant">X</a></li>
+      <li><a href="https://noiseprotocol.substack.com/">Substack</a></li>
+    </ul>
+  </footer>
+
+  <dialog class="lightbox" aria-label="Enlarged image">
+    <form method="dialog"><button class="lightbox-close" aria-label="Close">Close</button></form>
+    <img alt="">
+    <p></p>
+  </dialog>
+
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

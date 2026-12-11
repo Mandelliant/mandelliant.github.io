@@ -1,46 +1,34 @@
-# Organizations / Publications
-- [Numerai](#Numerai)
-- [TQ Tezos](#tq)
-- [Snowplow Analytics](#sp)
-- [Personal Blog](#personal)
+# mandelliant.github.io
 
-***
+Portfolio site for Anthony Mandelli. Plain HTML and CSS. No build step, no Jekyll, no Hugo.
 
+## What is here
 
-<h2 id='Numerai'>Numerai</h2>
+| File | What it is |
+|---|---|
+| `index.html` | The whole site. Writing links, gallery captions and bio are edited here. |
+| `assets/css/style.css` | Colors, type and layout. Colors are the variables at the top. |
+| `assets/js/site.js` | Opens gallery images larger. |
+| `assets/img/work/` | Gallery images. |
+| `assets/fonts/` | Archivo and Source Serif 4, both under the SIL Open Font License. Hosted here so the site loads nothing from other servers. |
+| `404.html` | Not found page. |
+| `.nojekyll` | Tells GitHub Pages to serve the files as they are. |
 
-[**Erasure April Update**](https://medium.com/numerai/placeholder-thesis-design-update-aliens-exist-620c2459bedb)
+There is no `CNAME` file on purpose. Without one, the site is served at `https://mandelliant.github.io/`. Add a `CNAME` only if you buy a new domain.
 
-[**Office Hours with Arbitrage, Season 1 Episode 5**](https://docs.numer.ai/office-hours-with-arbitrage/office-hours-recaps/ohwa-5)
+## Publish changes
 
-[**Office Hours with Arbitrage, Season 2 Episode 3**](https://docs.numer.ai/office-hours-with-arbitrage/office-hours-recaps-season-2/ohwa-s02e03)
+This folder is the working copy of `Mandelliant/mandelliant.github.io`. GitHub Pages serves the `master` branch.
 
-***
+1. Edit the files here.
+2. In GitHub Desktop, commit to `master` and click Push origin.
+3. Wait a minute, then reload `https://mandelliant.github.io/`.
 
+The old Hugo site is in the repo history and in the `hugo` branch.
 
-<h2 id='tq'>TQ Tezos</h2>
+## Common edits
 
-[**1,300+ New Tezos Developers Trained in 2019**](https://medium.com/tqtezos/1-300-new-tezos-developers-trained-in-2019-31b0719186dd)
-
-[**Preparing for AZTEC Ignition**](https://medium.com/tqtezos/preparing-for-aztec-ignition-662610c1801b)
-
-***
-
-
-<h2 id='sp'>Snowplow Analytics</h2>
-
-[**How data ownership makes you a more effective data scientist**](https://snowplowanalytics.com/blog/2019/02/05/how-data-ownership-makes-you-a-more-effective-data-scientist/)
-
-[**Self-describing data becomes self-policing data**](https://snowplowanalytics.com/blog/2018/08/08/self-describing-data-becomes-self-policing-data/)
-
-[**Understanding anonymization and pseudonymization in GDPR compliance**](https://snowplowanalytics.com/blog/2018/03/02/understanding-the-role-of-anonymization-and-pseudonymization-in-gdpr/)
-
-[**Product analytics series part one**](https://snowplowanalytics.com/blog/2018/01/19/product-analytics-part-one-data-and-digital-products/)
-
-***
-
-<h2 id='personal'>Personal Blog</h2>
-
-[**Ethereum’s existence means bitcoin worked**](https://mandelliant.blogspot.com/2017/04/ethereums-existence-means-bitcoin-worked.html)
-
-[**Hedging your bets**](https://mandelliant.blogspot.com/2017/03/hedging-your-bets.html)
+- **Add a blog post:** in `index.html`, copy one `<li>` inside `<ul class="posts">` and change the link, title and date.
+- **Change the featured post:** edit the `<a class="feature">` block.
+- **Add a visual:** put the image in `assets/img/work/`, copy a `<figure>` in the gallery, and set its class to `g-full`, `g-two-thirds`, `g-half` or `g-third` for its width. Each row should add up to a full row.
+- **Preview locally:** open `index.html` in a browser.

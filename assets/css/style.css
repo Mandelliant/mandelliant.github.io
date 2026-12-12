@@ -25,6 +25,18 @@
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
 }
 
+/* Sub-heading inside a section, and video embeds */
+.sub { margin: 2.5rem 0 0.25rem; font-family: var(--display); font-stretch: 75%; font-weight: 800; font-size: 1.6rem; line-height: 1.1; }
+.video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
+
+/* Merge livestream panel, sized to match the video next to it */
+.stream { aspect-ratio: 16 / 9; background: #000; color: #fff; padding: clamp(1.25rem, 3vw, 2.5rem); display: flex; flex-direction: column; justify-content: flex-end; }
+.stream p { margin: 0; }
+.stream-title { font-family: var(--display); font-stretch: 62%; font-weight: 800; font-size: clamp(2.5rem, 6vw, 5rem); line-height: 0.85; text-transform: uppercase; }
+.stream-meta { color: #c9ccd2; margin-top: 0.5rem; }
+.stream-links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+.stream-links .button { margin-top: 0; }
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {

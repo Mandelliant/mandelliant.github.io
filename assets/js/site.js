@@ -21,3 +21,11 @@
     if (e.target === box) box.close();
   });
 })();
+
+// Opens links to other sites in a new tab. Nav links and the email link are left alone.
+document.querySelectorAll('a[href^="http"]').forEach(function (link) {
+  if (link.hostname !== location.hostname) {
+    link.target = '_blank';
+    link.rel = 'noopener';
+  }
+});

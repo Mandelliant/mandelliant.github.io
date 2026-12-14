@@ -242,3 +242,15 @@ p { margin: 0 0 1em; }
   .posts li { flex-direction: column; gap: 0.15rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Tools section */
+.tool { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 1.5rem clamp(1.5rem, 4vw, 4rem); padding: clamp(1.75rem, 3vw, 2.75rem) 0; border-top: 1px solid var(--rule); }
+.tool:last-child { padding-bottom: 0; }
+.tool h3 { margin: 0 0 0.75rem; font-family: var(--display); font-stretch: 75%; font-weight: 800; font-size: clamp(1.6rem, 2.6vw, 2.25rem); line-height: 1; }
+.tool-text p:last-child { margin-bottom: 0; }
+.tool-shots .g-half button { aspect-ratio: 16 / 10; overflow: hidden; }
+.tool-shots .g-half img { height: 100%; object-fit: cover; object-position: left top; }
+@media (max-width: 820px) {
+  .tool { grid-template-columns: minmax(0, 1fr); }
+  .tool-shots .g-half button { aspect-ratio: auto; }
+}
